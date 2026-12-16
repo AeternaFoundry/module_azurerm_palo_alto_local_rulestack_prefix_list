@@ -36,6 +36,14 @@ EOT
     ])
     error_message = "[from paloAltoNameValidation: must match ^[a-zA-Z0-9-]{1,128}$]"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.palo_alto_local_rulestack_prefix_lists : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.rulestack_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
